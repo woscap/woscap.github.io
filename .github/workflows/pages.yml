@@ -29,6 +29,10 @@ jobs:
           persist-credentials: false
       - name: Stage player
         run: python3 source/tools/release/build-site.py public
+      - name: Build Homebrew Channel catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 source/tools/release/build-catalog.py public/repo.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
