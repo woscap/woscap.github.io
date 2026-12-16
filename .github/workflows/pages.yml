@@ -2,8 +2,6 @@ name: Publish woscap player
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17,47 * * * *"
 
 permissions:
   contents: read
