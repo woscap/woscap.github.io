@@ -1,10 +1,19 @@
 # woscap browser player
 
 This repository deploys [the woscap browser player](https://woscap.github.io/)
-from [woscap/woscap](https://github.com/woscap/woscap). After publishing a
-woscap release, manually run **Publish woscap player** in this repository's
-Actions tab. The player connects directly to a paired TV on the local network.
+from [woscap/woscap](https://github.com/woscap/woscap). The source repository's
+release workflow triggers **Publish woscap player** after publishing the
+GitHub Release. The player connects directly to a paired TV on the local network.
 
 The workflow also generates [repo.json](https://woscap.github.io/repo.json) for
-Homebrew Channel. It lists woscap only after the source repository has a
-published GitHub release containing both the IPK and its manifest.
+Homebrew Channel. The player and catalog both use the supplied release tag.
+The release must be public and contain the matching IPK and manifest. To
+retry a deployment, rerun the failed job or dispatch the Pages workflow with
+the same release tag.
+
+For the one-time setup, register a [private GitHub App](https://github.com/organizations/woscap/settings/apps/new)
+with webhooks disabled and repository **Actions: Read and write** permission.
+Install it on `woscap.github.io`. In the source repository's
+[Actions settings](https://github.com/woscap/woscap/settings/secrets/actions),
+store its App ID as the variable `PAGES_APP_ID` and its private key as the
+secret `PAGES_APP_PRIVATE_KEY`.
