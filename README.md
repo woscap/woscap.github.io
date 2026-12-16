@@ -17,3 +17,8 @@ Install it on `woscap.github.io`. In the source repository's
 [Actions settings](https://github.com/woscap/woscap/settings/secrets/actions),
 store its App ID as the variable `PAGES_APP_ID` and its private key as the
 secret `PAGES_APP_PRIVATE_KEY`.
+
+The Chromium smoke test uses Node 24 and installs Playwright from
+`package-lock.json`. Playwright selects the matching Chromium revision.
+See the [source dependency inventory](https://github.com/woscap/woscap/blob/main/docs/production-dependencies.md)
+for the dependency review and test process.
